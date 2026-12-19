@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Student Results — ExamVault{% endblock %}
+{% block content %}
+<div class="card">
+  <h1 style="margin-top:0;">All Student Results</h1>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Student</th><th>Email</th><th>Examination</th><th>Marks</th><th>Percentage</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody>
+        {% for r in results %}
+          <tr>
+            <td><strong>{{ r.student.name }}</strong></td>
+            <td>{{ r.student.email }}</td>
+            <td>{{ r.exam.title }}</td>
+            <td>{{ r.obtained_marks }} / {{ r.total_marks }}</td>
+            <td>{{ "%.1f"|format(r.percentage) }}%</td>
+            <td class="{{ 'ok' if r.percentage >= 50 else 'warn' }}">{{ r.status }}</td>
+            <td>{{ r.submitted_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="muted">No results submitted yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

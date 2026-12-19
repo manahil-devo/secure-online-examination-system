@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Result History — ExamVault{% endblock %}
+{% block content %}
+<div class="card">
+  <h1 style="margin-top: 0;">Result History</h1>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Examination</th><th>Subject</th><th>Marks</th><th>Percentage</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody>
+        {% for r in results %}
+          <tr>
+            <td><a href="{{ url_for('view_result', result_id=r.id) }}"><strong>{{ r.exam.title }}</strong></a></td>
+            <td>{{ r.exam.subject }}</td>
+            <td>{{ r.obtained_marks }} / {{ r.total_marks }}</td>
+            <td>{{ "%.1f"|format(r.percentage) }}%</td>
+            <td class="{{ 'ok' if r.percentage >= 50 else 'warn' }}">{{ r.status }}</td>
+            <td>{{ r.submitted_at.strftime('%Y-%m-%d') }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="muted">No examination history found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

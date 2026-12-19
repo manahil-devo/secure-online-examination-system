@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Create Examination — ExamVault{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 640px; margin: 0 auto;">
+  <h1 style="margin-top:0;">Create Examination</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <label for="title">Examination Title</label>
+    <input id="title" name="title" type="text" required />
+
+    <label for="subject">Subject</label>
+    <input id="subject" name="subject" type="text" required />
+
+    <div class="grid-2">
+      <div>
+        <label for="duration">Duration (minutes)</label>
+        <input id="duration" name="duration" type="number" min="1" max="240" value="15" required />
+      </div>
+      <div>
+        <label for="total_marks">Total Marks</label>
+        <input id="total_marks" name="total_marks" type="number" min="1" value="10" required />
+      </div>
+    </div>
+
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+
+    <label for="instructions">Instructions</label>
+    <textarea id="instructions" name="instructions" rows="3"></textarea>
+
+    <button type="submit" class="btn">Save Examination</button>
+  </form>
+</div>
+{% endblock %}

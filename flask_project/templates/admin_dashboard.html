@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — ExamVault{% endblock %}
+{% block content %}
+<div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+  <div>
+    <h1 style="margin:0;">Administrator Dashboard</h1>
+    <p class="muted" style="margin:4px 0 0;">Welcome, {{ session.get('name') }}</p>
+  </div>
+  <div style="display:flex; gap:10px;">
+    <a href="{{ url_for('create_exam') }}" class="btn">Create Examination</a>
+    <a href="{{ url_for('manage_exams') }}" class="btn btn-outline">Manage Exams</a>
+  </div>
+</div>
+
+<div class="grid-4">
+  <div class="card"><div class="muted">Students</div><p class="stat-num">{{ total_students }}</p></div>
+  <div class="card"><div class="muted">Examinations</div><p class="stat-num">{{ total_exams }}</p></div>
+  <div class="card"><div class="muted">Submissions</div><p class="stat-num">{{ total_results }}</p></div>
+  <div class="card"><div class="muted">Security Events</div><p class="stat-num">{{ total_logs }}</p></div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;">Recent Security Logs</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Time</th><th>Event</th><th>Severity</th><th>Description</th></tr></thead>
+      <tbody>
+        {% for log in recent_logs %}
+          <tr>
+            <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td><code>{{ log.event_type }}</code></td>
+            <td class="{{ 'danger' if log.severity == 'critical' else ('warn' if log.severity == 'warning' else 'ok') }}">{{ log.severity }}</td>
+            <td>{{ log.description }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="muted">No security logs yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Manage Examinations — ExamVault{% endblock %}
+{% block content %}
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+    <h1 style="margin:0;">Manage Examinations</h1>
+    <a href="{{ url_for('create_exam') }}" class="btn btn-sm">+ Create Exam</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Title</th><th>Subject</th><th>Duration</th><th>Questions</th><th>Marks</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for exam in exams %}
+          <tr>
+            <td><strong>{{ exam.title }}</strong></td>
+            <td>{{ exam.subject }}</td>
+            <td>{{ exam.duration }} min</td>
+            <td>{{ exam.questions|length }}</td>
+            <td>{{ exam.total_marks }}</td>
+            <td class="{{ 'ok' if exam.status == 'active' else 'muted' }}">{{ exam.status }}</td>
+            <td style="white-space:nowrap;">
+              <a href="{{ url_for('add_questions', exam_id=exam.id) }}" class="btn btn-outline btn-sm">MCQs</a>
+              <form class="inline-form" method="post" action="{{ url_for('toggle_exam', exam_id=exam.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <button class="btn btn-outline btn-sm" type="submit">{{ 'Deactivate' if exam.status == 'active' else 'Activate' }}</button>
+              </form>
+              <form class="inline-form" method="post" action="{{ url_for('delete_exam', exam_id=exam.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="muted">No examinations found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Home — Secure Online Examination System{% endblock %}
+{% block content %}
+<div class="card">
+  <p class="muted">Cyber Security Final-Term Project</p>
+  <h1 style="margin: 8px 0 12px;">Secure Online Examination System</h1>
+  <p style="max-width: 680px; color: #475569;">
+    Design and implementation of a secure web-based examination platform with separate student
+    and administrator portals, Flask-Bcrypt password hashing, AES-256-GCM field encryption,
+    CSRF protection, server-validated exam timers, and security audit logging.
+  </p>
+  <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+    <a href="{{ url_for('register') }}" class="btn">Student Registration</a>
+    <a href="{{ url_for('login') }}" class="btn btn-outline">Student / Admin Login</a>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0;">Available Examinations</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Subject</th>
+          <th>Duration</th>
+          <th>Total Marks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for exam in exams %}
+          <tr>
+            <td><strong>{{ exam.title }}</strong></td>
+            <td>{{ exam.subject }}</td>
+            <td>{{ exam.duration }} min</td>
+            <td>{{ exam.total_marks }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="muted">No active examinations yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

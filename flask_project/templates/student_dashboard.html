@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard — ExamVault{% endblock %}
+{% block content %}
+<div class="card">
+  <h1 style="margin: 0 0 6px;">Welcome, {{ user.name }}</h1>
+  <p class="muted">{{ user.email }} · Roll ID: <code>{{ roll_no }}</code> (encrypted at rest)</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0;">Available Examinations</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Title</th><th>Subject</th><th>Duration</th><th>Marks</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for exam in exams %}
+          <tr>
+            <td><strong>{{ exam.title }}</strong></td>
+            <td>{{ exam.subject }}</td>
+            <td>{{ exam.duration }} min</td>
+            <td>{{ exam.total_marks }}</td>
+            <td><a class="btn btn-sm" href="{{ url_for('take_exam', exam_id=exam.id) }}">Start Exam</a></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="muted">No active examinations available.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0;">Recent Results</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Examination</th><th>Marks</th><th>Percentage</th><th>Status</th><th>View</th></tr></thead>
+      <tbody>
+        {% for r in results %}
+          <tr>
+            <td>{{ r.exam.title }}</td>
+            <td>{{ r.obtained_marks }} / {{ r.total_marks }}</td>
+            <td>{{ "%.1f"|format(r.percentage) }}%</td>
+            <td class="{{ 'ok' if r.percentage >= 50 else 'warn' }}">{{ r.status }}</td>
+            <td><a href="{{ url_for('view_result', result_id=r.id) }}">Details</a></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="muted">No exam attempts submitted yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Result — {{ result.exam.title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <p class="muted">{{ result.exam.subject }} · Submitted {{ result.submitted_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
+  <h1 style="margin:6px 0;">{{ result.exam.title }}</h1>
+  <p class="stat-num">{{ result.obtained_marks }} / {{ result.total_marks }} ({{ "%.1f"|format(result.percentage) }}%)</p>
+  <p class="{{ 'ok' if result.percentage >= 50 else 'warn' }}">Status: {{ result.status }}</p>
+  <p class="muted">Encrypted integrity receipt saved using AES-256-GCM.</p>
+  <a href="{{ url_for('result_history') }}" class="btn btn-outline">View All Results</a>
+</div>
+{% endblock %}

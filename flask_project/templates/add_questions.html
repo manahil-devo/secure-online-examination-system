@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}MCQ Questions — {{ exam.title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1 style="margin-top:0;">Add MCQ — {{ exam.title }}</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <label for="question_text">Question Text</label>
+    <textarea id="question_text" name="question_text" rows="2" required></textarea>
+
+    <div class="grid-2">
+      <div><label>Option A</label><input name="option_a" required /></div>
+      <div><label>Option B</label><input name="option_b" required /></div>
+      <div><label>Option C</label><input name="option_c" required /></div>
+      <div><label>Option D</label><input name="option_d" required /></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label>Correct Answer</label>
+        <select name="correct_answer">
+          <option value="A">Option A</option>
+          <option value="B">Option B</option>
+          <option value="C">Option C</option>
+          <option value="D">Option D</option>
+        </select>
+      </div>
+      <div>
+        <label>Marks</label>
+        <input name="marks" type="number" min="1" value="2" required />
+      </div>
+    </div>
+    <button type="submit" class="btn">Add Question</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;">Existing Questions ({{ questions|length }})</h2>
+  {% for q in questions %}
+    <div style="border-top:1px solid #e2e8f0; padding:14px 0;">
+      <div style="display:flex; justify-content:space-between; gap:12px;">
+        <p style="margin:0;"><strong>Q{{ loop.index }}.</strong> {{ q.question_text }} <span class="muted">({{ q.marks }} marks · Correct: {{ q.correct_answer }})</span></p>
+        <form method="post" action="{{ url_for('delete_question', question_id=q.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+        </form>
+      </div>
+      <p class="muted" style="margin:6px 0 0;">A. {{ q.option_a }} | B. {{ q.option_b }} | C. {{ q.option_c }} | D. {{ q.option_d }}</p>
+    </div>
+  {% else %}
+    <p class="muted">No questions added yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

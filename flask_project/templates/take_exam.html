@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Take Exam — {{ exam.title }}{% endblock %}
+{% block content %}
+<div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+  <div>
+    <h1 style="margin:0;">{{ exam.title }}</h1>
+    <p class="muted" style="margin:4px 0 0;">{{ exam.subject }} · Total Marks: {{ exam.total_marks }} · Server-validated timer</p>
+  </div>
+  <div id="exam-timer" class="timer-box" data-expires="{{ expires_at_iso }}">
+    {{ "%02d:%02d"|format(remaining_seconds // 60, remaining_seconds % 60) }}
+  </div>
+</div>
+
+<form id="exam-form" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  {% for q in questions %}
+    <div class="card">
+      <p style="margin-top:0;"><strong>Q{{ loop.index }}.</strong> {{ q.question_text }} <span class="muted">({{ q.marks }} marks)</span></p>
+      <label class="option-row"><input type="radio" name="q_{{ q.id }}" value="A" /> A. {{ q.option_a }}</label>
+      <label class="option-row"><input type="radio" name="q_{{ q.id }}" value="B" /> B. {{ q.option_b }}</label>
+      <label class="option-row"><input type="radio" name="q_{{ q.id }}" value="C" /> C. {{ q.option_c }}</label>
+      <label class="option-row"><input type="radio" name="q_{{ q.id }}" value="D" /> D. {{ q.option_d }}</label>
+    </div>
+  {% endfor %}
+  <button type="submit" class="btn">Submit Examination</button>
+</form>
+{% endblock %}

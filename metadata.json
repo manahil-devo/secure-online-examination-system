@@ -1,0 +1,6 @@
+{
+  "name": "ExamVault — Secure Online Examination System",
+  "description": "Design and implementation of a secure online examination system with role-based access control, bcrypt password hashing, AES-256-GCM encryption, CSRF protection, server-validated exam timers, security logging, and vulnerability assessment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

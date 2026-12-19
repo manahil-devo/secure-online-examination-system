@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Security Logs — ExamVault{% endblock %}
+{% block content %}
+<div class="card">
+  <h1 style="margin-top:0;">Security Audit Logs</h1>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Timestamp</th><th>Event Type</th><th>Severity</th><th>Description</th></tr></thead>
+      <tbody>
+        {% for log in logs %}
+          <tr>
+            <td style="white-space:nowrap;">{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            <td><code>{{ log.event_type }}</code></td>
+            <td class="{{ 'danger' if log.severity == 'critical' else ('warn' if log.severity == 'warning' else 'ok') }}">{{ log.severity }}</td>
+            <td>{{ log.description }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="muted">No security logs recorded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
